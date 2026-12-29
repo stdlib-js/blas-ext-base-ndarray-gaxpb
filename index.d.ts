@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,17 +16,29 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@esm/index.d.ts"/>
+
+import { typedndarray } from '@stdlib/types/ndarray';
 
 /**
-* Multiply each element in a one-dimensional ndarray by a scalar constant and add a scalar constant to each result.
+* Multiplies each element in a one-dimensional ndarray by a scalar constant and adds a scalar constant to each result.
 *
-* @module @stdlib/blas-ext-base-ndarray-gaxpb
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray.
+*     -   a zero-dimensional ndarray containing the scalar constant to multiply.
+*     -   a zero-dimensional ndarray containing the scalar constant to add.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns input ndarray
 *
 * @example
 * var vector = require( '@stdlib/ndarray-vector-ctor' );
 * var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
-* var gaxpb = require( '@stdlib/blas-ext-base-ndarray-gaxpb' );
 *
 * var x = vector( [ -2.0, 1.0, 3.0, -5.0 ], 'generic' );
 *
@@ -36,12 +48,9 @@
 * var out = gaxpb( [ x, alpha, beta ] );
 * // returns <ndarray>[ -7.0, 8.0, 18.0, -22.0 ]
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function gaxpb<T extends typedndarray<number> = typedndarray<number>>( arrays: [ T, typedndarray<number>, typedndarray<number> ] ): T;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = gaxpb;
